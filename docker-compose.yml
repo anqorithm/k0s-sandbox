@@ -1,0 +1,32 @@
+name: k0s-full-app-sandbox
+
+services:
+  k0s:
+    image: k0sproject/k0s:latest
+    container_name: k0s-sandbox-node
+    privileged: true
+    cgroup: host
+    hostname: k0s
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    command: k0s controller --enable-worker --no-taints
+    volumes:
+      - k0s-data:/var/lib/k0s
+      - /lib/modules:/lib/modules:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    tmpfs:
+      - /run
+      - /var/run
+    ports:
+      - "6443:6443"
+      - "30080:30080"
+      - "30081:30081"
+    healthcheck:
+      test: ["CMD", "k0s", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  k0s-data:

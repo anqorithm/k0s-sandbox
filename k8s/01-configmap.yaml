@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vote-config
+  namespace: vote
+data:
+  POSTGRES_HOST: db
+  POSTGRES_DB: app
